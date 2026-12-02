@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ehab Ashraf Elzahed — Computer Science</title>
+<meta name="description" content="Ehab Ashraf Elzahed — Computer Science. Available for projects. Connect, call, or send a payment in one tap." />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Ehab Ashraf Elzahed" />
+<meta property="og:description" content="Computer Science · Available for Projects · Kafr El Sheikh, Egypt" />
+<meta property="og:image" content="https://ehab-ashraf-profile.vercel.app/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070d1f; --bg2:#0b1430; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.09);
+    --gold:#d4af37; --gold2:#f1d27a; --text:#eef1f8; --muted:#9aa7c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:
+    radial-gradient(700px 420px at 85% -5%, rgba(212,175,55,.16), transparent 60%),
+    radial-gradient(800px 500px at -10% 30%, rgba(38,64,171,.28), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));z-index:-2}
+  body::after{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);background-size:26px 26px;z-index:-1;opacity:.5}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 26px}
+  .logo{font-family:'Sora';font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.35);color:#7be495;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#2ecc71;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.5)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+  .hero{display:grid;grid-template-columns:380px 1fr;gap:44px;align-items:center;padding:18px 0 10px}
+  .photo-card{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .photo-card img{width:100%;height:480px;object-fit:cover;object-position:top center;display:block}
+  .photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,13,31,.55));pointer-events:none}
+  .photo-tag{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(7,13,31,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .photo-tag b{font-family:'Sora';font-size:15px;display:block}
+  .photo-tag small{color:var(--gold2);font-size:12px;letter-spacing:.4px}
+  .hero h1{font-family:'Sora';font-size:clamp(38px,5.4vw,58px);line-height:1.06;font-weight:800}
+  .hero h1 .gold{background:linear-gradient(92deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{margin-top:14px;font-size:19px;color:var(--muted);font-weight:500}
+  .role b{color:var(--text)}
+  .about{margin-top:18px;color:var(--muted);font-size:16px;line-height:1.75;max-width:56ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none;transition:.22s;border:1px solid transparent;cursor:pointer}
+  .btn-gold{background:linear-gradient(92deg,var(--gold),#b8912a);color:#131313}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(212,175,55,.3)}
+  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:rgba(212,175,55,.5);transform:translateY(-2px)}
+  .stats{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:128px}
+  .stat b{font-family:'Sora';font-size:19px;display:block;color:var(--gold2)}
+  .stat small{color:var(--muted);font-size:12.5px}
+  section{margin-top:52px}
+  .sec-title{font-family:'Sora';font-size:24px;font-weight:700;margin-bottom:6px}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;transition:.2s}
+  .chip:hover{border-color:rgba(212,175,55,.55);color:var(--gold2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .link-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--text);transition:.22s}
+  .link-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.5)}
+  .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:rgba(212,175,55,.12)}
+  .ic svg{width:22px;height:22px;fill:var(--gold2)}
+  .link-card b{font-size:15.5px;display:block}
+  .link-card small{color:var(--muted);font-size:12.5px}
+  .pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .pay-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .pay-card h3{font-family:'Sora';font-size:16px;margin-bottom:4px}
+  .pay-card p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .num-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:10px}
+  .num{font-weight:600;letter-spacing:.6px;font-size:15.5px}
+  .copy{background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.4);color:var(--gold2);font-weight:600;font-size:13px;padding:7px 13px;border-radius:9px;cursor:pointer;transition:.2s}
+  .copy:hover{background:rgba(212,175,55,.28)}
+  footer{margin-top:60px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
+  footer b{color:var(--gold2)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#101c3f;border:1px solid rgba(212,175,55,.5);color:var(--text);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.35s;z-index:50;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;gap:26px}
+    .photo-card img{height:420px}
+    header{padding-bottom:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">EHAB<span>.</span>ASHRAF</div>
+    <div class="badge"><i></i> Available for Projects</div>
+  </header>
+
+  <div class="hero">
+    <div class="photo-card reveal">
+      <img src="photo.jpg" alt="Ehab Ashraf Elzahed" />
+      <div class="photo-tag"><b>Ehab Ashraf Elzahed</b><small>KAFR EL SHEIKH · EGYPT</small></div>
+    </div>
+    <div class="reveal">
+      <h1>Ehab Ashraf<br /><span class="gold">Elzahed</span></h1>
+      <p class="role"><b>Computer Science</b> — building, learning &amp; shipping.</p>
+      <p class="about">Computer Science enthusiast from Kafr El Sheikh, Egypt. I enjoy turning ideas into clean, working digital products — from websites and profiles to small tools that make people's day easier. If you have a project in mind, my inbox is open.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://wa.me/201091505674" target="_blank" rel="noopener">💬 WhatsApp Me</a>
+        <a class="btn btn-ghost" href="tel:+201091505674">📞 Call Me</a>
+        <a class="btn btn-ghost" href="https://github.com/ayhabashrf30-max" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Computer Science</b><small>Field of study</small></div>
+        <div class="stat"><b>Egypt</b><small>Kafr El Sheikh</small></div>
+        <div class="stat"><b>Open</b><small>For new projects</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="reveal">
+    <h2 class="sec-title">What I Do</h2>
+    <p class="sec-sub">Areas I work and keep growing in.</p>
+    <div class="chips">
+      <span class="chip">💻 Programming</span>
+      <span class="chip">🌐 Web Development</span>
+      <span class="chip">🧩 Problem Solving</span>
+      <span class="chip">🎨 Digital Profiles &amp; Invitations</span>
+      <span class="chip">⚙️ Automation Tools</span>
+      <span class="chip">📱 Social Content</span>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sec-title">Connect With Me</h2>
+    <p class="sec-sub">Find me on your favourite platform.</p>
+    <div class="grid">
+      <a class="link-card" href="https://www.facebook.com/share/1PuTkuR6Kv/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></span>
+        <span><b>Facebook</b><small>@ayhabashrfkshkt</small></span>
+      </a>
+      <a class="link-card" href="https://www.instagram.com/ehab_ashraf.3" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-1.7a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm6.3-.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0zM12 4.2c-2.5 0-2.8 0-3.8.1a5 5 0 0 0-1.7.3 3.4 3.4 0 0 0-2 2 5 5 0 0 0-.3 1.7c0 1 0 1.3 0 3.8s0 2.8.1 3.8a5 5 0 0 0 .3 1.7 3.4 3.4 0 0 0 2 2 5 5 0 0 0 1.7.3c1 .1 1.3.1 3.8.1s2.8 0 3.8-.1a5 5 0 0 0 1.7-.3 3.4 3.4 0 0 0 2-2 5 5 0 0 0 .3-1.7c.1-1 .1-1.3.1-3.8s0-2.8-.1-3.8a5 5 0 0 0-.3-1.7 3.4 3.4 0 0 0-2-2 5 5 0 0 0-1.7-.3c-1-.1-1.3-.1-3.8-.1z"/></svg></span>
+        <span><b>Instagram</b><small>@ehab_ashraf.3</small></span>
+      </a>
+      <a class="link-card" href="https://www.tiktok.com/@e7abashraf" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.6 4c.4 2 1.8 3.6 3.9 3.9v3c-1.6 0-3-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 16c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.1 2.7-2.9V4h3.1z"/></svg></span>
+        <span><b>TikTok</b><small>@e7abashraf</small></span>
+      </a>
+      <a class="link-card" href="https://github.com/ayhabashrf30-max" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.5-2.5-.5-.3-.9-.8-1.1-.8-1.1-.7-.5 0-.5 0-.5.8 0 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.8-.2-3.7-1-3.7-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.3.9a8 8 0 0 1 4.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.3 0 3.2-1.9 4-3.7 4.2.3.2.5.7.5 1.5v2.2c0 .2.1.5.5.4A8 8 0 0 0 12 4z"/></svg></span>
+        <span><b>GitHub</b><small>@ayhabashrf30-max</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sec-title">Contact &amp; Payment</h2>
+    <p class="sec-sub">Call, message, or send a payment — everything in one tap.</p>
+    <div class="pay">
+      <div class="pay-card">
+        <h3>📞 Phone</h3>
+        <p>Tap to copy, or use the WhatsApp button above.</p>
+        <div class="num-row"><span class="num">0109 150 5674</span><button class="copy" data-copy="01091505674">Copy</button></div>
+        <div class="num-row"><span class="num">0102 442 2021</span><button class="copy" data-copy="01024422021">Copy</button></div>
+      </div>
+      <div class="pay-card">
+        <h3>💳 Vodafone Cash</h3>
+        <p>Send to my Vodafone Cash wallet.</p>
+        <div class="num-row"><span class="num">0109 150 5674</span><button class="copy" data-copy="01091505674">Copy</button></div>
+      </div>
+      <div class="pay-card">
+        <h3>⚡ InstaPay</h3>
+        <p>Instant transfer through InstaPay.</p>
+        <div class="num-row"><span class="num">ehab__ashraf</span><a class="copy" style="text-decoration:none" href="https://ipn.eg/S/ehab__ashraf/instapay/6vGAnV" target="_blank" rel="noopener">Open ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Powered by <b>Ehab Ashraf</b> © 2026 · Made with pride in Egypt 🇪🇬</footer>
+</div>
+<div class="toast" id="toast">Copied ✓</div>
+<script>
+  document.querySelectorAll('.copy[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-copy');
+      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      var toast = document.getElementById('toast');
+      toast.textContent = 'Copied: ' + t + ' ✓';
+      toast.classList.add('show');
+      setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+    });
+  });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
