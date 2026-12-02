@@ -79,6 +79,23 @@
   footer b{color:var(--gold2)}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#101c3f;border:1px solid rgba(212,175,55,.5);color:var(--text);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.35s;z-index:50;pointer-events:none}
   .toast.show{transform:translate(-50%,0);opacity:1}
+  .aurora{position:fixed;border-radius:50%;filter:blur(90px);z-index:-3;opacity:.55;pointer-events:none}
+  .a1{width:520px;height:520px;background:#274690;top:-140px;left:-120px;animation:drift1 16s ease-in-out infinite alternate}
+  .a2{width:460px;height:460px;background:rgba(212,175,55,.5);bottom:-160px;right:-100px;animation:drift2 20s ease-in-out infinite alternate}
+  .a3{width:340px;height:340px;background:#3b2a6d;top:38%;left:55%;animation:drift1 24s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.15)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-80px,-70px) scale(.95)}}
+  #dust{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:44px;padding:13px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:scrollX 26s linear infinite;font-family:'Sora';font-weight:600;font-size:14px;letter-spacing:2.5px;color:var(--muted);white-space:nowrap}
+  .marquee-track span b{color:var(--gold)}
+  @keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .tel-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:10px;text-decoration:none;color:var(--text);transition:.2s}
+  .tel-row:hover{border-color:rgba(46,204,113,.55);background:rgba(46,204,113,.07)}
+  .call-tag{background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.4);color:#7be495;font-weight:600;font-size:13px;padding:7px 13px;border-radius:9px}
+  .hero h1 .gold{background-size:200% auto;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .photo-card{transition:transform .35s ease;transform-style:preserve-3d;will-change:transform}
   .reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
   @media(max-width:820px){
@@ -89,6 +106,8 @@
 </style>
 </head>
 <body>
+<div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+<canvas id="dust"></canvas>
 <div class="wrap">
   <header>
     <div class="logo">EHAB<span>.</span>ASHRAF</div>
@@ -116,6 +135,8 @@
       </div>
     </div>
   </div>
+
+  <div class="marquee"><div class="marquee-track" id="mtrack"></div></div>
 
   <section class="reveal">
     <h2 class="sec-title">What I Do</h2>
@@ -159,14 +180,14 @@
     <div class="pay">
       <div class="pay-card">
         <h3>📞 Phone</h3>
-        <p>Tap to copy, or use the WhatsApp button above.</p>
-        <div class="num-row"><span class="num">0109 150 5674</span><button class="copy" data-copy="01091505674">Copy</button></div>
-        <div class="num-row"><span class="num">0102 442 2021</span><button class="copy" data-copy="01024422021">Copy</button></div>
+        <p>Tap a number to call directly.</p>
+        <a class="tel-row" href="tel:+201091505674"><span class="num">0109 150 5674</span><span class="call-tag">📞 Call</span></a>
+        <a class="tel-row" href="tel:+201024422021"><span class="num">0102 442 2021</span><span class="call-tag">📞 Call</span></a>
       </div>
       <div class="pay-card">
         <h3>💳 Vodafone Cash</h3>
         <p>Send to my Vodafone Cash wallet.</p>
-        <div class="num-row"><span class="num">0109 150 5674</span><button class="copy" data-copy="01091505674">Copy</button></div>
+        <div class="num-row"><span class="num">0102 442 2021</span><button class="copy" data-copy="01024422021">Copy</button></div>
       </div>
       <div class="pay-card">
         <h3>⚡ InstaPay</h3>
@@ -190,6 +211,31 @@
       setTimeout(function(){ toast.classList.remove('show'); }, 1800);
     });
   });
+  var words = ['COMPUTER SCIENCE','WEB DEVELOPMENT','PROBLEM SOLVING','PROGRAMMING','DIGITAL PROFILES','AUTOMATION','CREATIVE CODING'];
+  var half = words.map(function(w){ return '<span>' + w + ' <b>✦</b></span>'; }).join('');
+  document.getElementById('mtrack').innerHTML = half + half;
+  var cv = document.getElementById('dust'), ctx = cv.getContext('2d'), W, H, ps = [];
+  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (var i = 0; i < 55; i++) ps.push({x: Math.random()*2000, y: Math.random()*2000, r: Math.random()*2 + .6, s: Math.random()*.35 + .12, o: Math.random()*.5 + .15});
+  (function loop(){
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(function(pt){
+      pt.y -= pt.s; pt.x += Math.sin(pt.y * .01) * .25;
+      if (pt.y < -6) { pt.y = H + 6; pt.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(pt.x % W, pt.y, pt.r, 0, 7);
+      ctx.fillStyle = 'rgba(212,175,55,' + pt.o + ')'; ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+  var card = document.querySelector('.photo-card');
+  if (card && matchMedia('(pointer:fine)').matches) {
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = 'perspective(900px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function(){ card.style.transform = 'none'; });
+  }
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); });
   }, {threshold: .12});
